@@ -449,3 +449,29 @@
 
 (after! org
     (add-hook 'org-mode-hook #'my/org-dim-latex-delims-h))
+
+(after! org-num
+  (setq org-num-skip-commented t            ; COMMENT subtrees aren't exported
+        org-num-skip-unnumbered t           ; respect :UNNUMBERED: t
+        org-num-skip-footnotes t            ; the footnote section isn't a section
+        org-num-skip-tags '("noexport")))   ; match your exclude tags
+
+(defun my/org-export-mentions (text backend _info)
+  "Turn @Name in plain text into a mention for LaTeX and HTML."
+  (let ((re "\\(^\\|[^[:alnum:]_.]\\)@\\([[:alpha:]][[:alnum:]-]*\\)"))
+    (cond
+     ((org-export-derived-backend-p backend 'latex)
+      (replace-regexp-in-string re "\\1\\\\mention{\\2}" text t))
+     ((org-export-derived-backend-p backend 'html)
+      (replace-regexp-in-string
+       re "\\1<span class=\"mention\">@\\2</span>" text t))
+     (t text))))
+
+(after! ox
+  (add-to-list 'org-export-filter-plain-text-functions
+               #'my/org-export-mentions))
+
+
+(after! ox-latex
+  (setq org-latex-pdf-process
+        '("latexmk -f -pdf -%latex -interaction=nonstopmode -output-directory=%o %f")))
