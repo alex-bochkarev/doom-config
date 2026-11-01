@@ -8,122 +8,126 @@
 (on-host "rupaloka"
          (add-to-list 'load-path "/usr/share/emacs/site-lisp/mu4e"))
 
+(on-host "kamaloka"
+         (add-to-list 'load-path "/usr/share/emacs/site-lisp/mu4e"))
+
 (require 'mu4e)
 
 (setq +mu4e-compose-org-msg-toggle-next nil)
 
-(set-email-account!
- "personal"
- '( ( user-mail-address	    . "a@bochkarev.io"  )
-    ( user-full-name	    . "Alexey Bochkarev" )
-    ( mu4e-compose-signature .
-                             (concat
-                              "Dr. Alexey Bochkarev\n"
-                              "https://www.bochkarev.io\n"))
-    ;; set up maildir folders
-    (mu4e-sent-folder . "/personal/Sent")
-    (mu4e-drafts-folder . "/personal/Drafts")
-    (mu4e-trash-folder . "/personal/Trash")
-    (mu4e-refile-folder . "/personal/Archive")
-    ;; sending mail preferences
-    (mu4e-sent-messages-behavior . sent)
-    (smtpmail-queue-dir . "~/.mail/personal/queue/cur")
-    (message-send-mail-function . smtpmail-send-it)
-    (smtpmail-smtp-user . "a@bochkarev.io")
-    (smtpmail-starttls-credentials . (("smtp.mailbox.org" 587 nil nil)))
-    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
-    (smtpmail-default-smtp-server . "smtp.mailbox.org")
-    (smtpmail-smtp-server . "smtp.mailbox.org")
-    (smtpmail-smtp-service . 587)
-    (stmpmail-stream-type 'ssl)
-    (smtpmail-debug-info . t)
-    (smtpmail-debug-verbose . t)
-    ))
+(after! mu4e
+	(set-email-account!
+	 "personal"
+	 '( ( user-mail-address	    . "a@bochkarev.io"  )
+	    ( user-full-name	    . "Alexey Bochkarev" )
+	    ( mu4e-compose-signature .
+				     (concat
+				      "Dr. Alexey Bochkarev\n"
+				      "https://www.bochkarev.io\n"))
+	    ;; set up maildir folders
+	    (mu4e-sent-folder . "/personal/Sent")
+	    (mu4e-drafts-folder . "/personal/Drafts")
+	    (mu4e-trash-folder . "/personal/Trash")
+	    (mu4e-refile-folder . "/personal/Archive")
+	    ;; sending mail preferences
+	    (mu4e-sent-messages-behavior . sent)
+	    (smtpmail-queue-dir . "~/.mail/personal/queue/cur")
+	    (message-send-mail-function . smtpmail-send-it)
+	    (smtpmail-smtp-user . "a@bochkarev.io")
+	    (smtpmail-starttls-credentials . (("smtp.mailbox.org" 587 nil nil)))
+	    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
+	    (smtpmail-default-smtp-server . "smtp.mailbox.org")
+	    (smtpmail-smtp-server . "smtp.mailbox.org")
+	    (smtpmail-smtp-service . 587)
+	    (stmpmail-stream-type 'ssl)
+	    (smtpmail-debug-info . t)
+	    (smtpmail-debug-verbose . t)
+	    ))
 
-(set-email-account!
- "CU"
- '( ( user-mail-address	     . "abochka@g.clemson.edu" )
-    ( user-full-name	     . "Alexey Bochkarev" )
-    ( mu4e-compose-signature  .
-                              (concat
-                               "Alexey Bochkarev\n"
-                               "https://www.bochkarev.io\n"
-                               "telegram: t.me/abochka\n"))
-    ;; set up maildir folders
-    (mu4e-sent-folder . "/CU/Sent")
-    (mu4e-drafts-folder . "/CU/Drafts")
-    (mu4e-trash-folder . "/CU/Trash")
-    (mu4e-refile-folder . "/CU/Archive")
-    ;; sending mail preferences
-    (mu4e-sent-messages-behavior . delete)
-    (smtpmail-queue-dir . "~/.mail/CU/queue/cur")
-    (message-send-mail-function . smtpmail-send-it)
-    (smtpmail-smtp-user . "abochka@g.clemson.edu")
-    (smtpmail-starttls-credentials . (("smtp.gmail.com" 587 nil nil)))
-    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
-    (smtpmail-default-smtp-server . "smtp.gmail.com")
-    (smtpmail-smtp-server . "smtp.gmail.com")
-    (smtpmail-smtp-service . 587)
-    (smtpmail-debug-info . t)
-    (smtpmail-debug-verbose . t)
-    ))
+	(set-email-account!
+	 "CU"
+	 '( ( user-mail-address	     . "abochka@g.clemson.edu" )
+	    ( user-full-name	     . "Alexey Bochkarev" )
+	    ( mu4e-compose-signature  .
+				      (concat
+				       "Alexey Bochkarev\n"
+				       "https://www.bochkarev.io\n"
+				       "telegram: t.me/abochka\n"))
+	    ;; set up maildir folders
+	    (mu4e-sent-folder . "/CU/Sent")
+	    (mu4e-drafts-folder . "/CU/Drafts")
+	    (mu4e-trash-folder . "/CU/Trash")
+	    (mu4e-refile-folder . "/CU/Archive")
+	    ;; sending mail preferences
+	    (mu4e-sent-messages-behavior . delete)
+	    (smtpmail-queue-dir . "~/.mail/CU/queue/cur")
+	    (message-send-mail-function . smtpmail-send-it)
+	    (smtpmail-smtp-user . "abochka@g.clemson.edu")
+	    (smtpmail-starttls-credentials . (("smtp.gmail.com" 587 nil nil)))
+	    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
+	    (smtpmail-default-smtp-server . "smtp.gmail.com")
+	    (smtpmail-smtp-server . "smtp.gmail.com")
+	    (smtpmail-smtp-service . 587)
+	    (smtpmail-debug-info . t)
+	    (smtpmail-debug-verbose . t)
+	    ))
 
-(set-email-account!
- "RPTU"
- '( ( user-mail-address	     . "a.bochkarev@rptu.de" )
-    ( user-full-name	     . "Alexey Bochkarev" )
-    ( mu4e-compose-signature  .
-                              (concat
-                               "Alexey Bochkarev\n"
-                               "RPTU Kaiserslautern-Landau :: AG Opt,\n"
-                               "https://www.bochkarev.io\n"
-                               "tel: +49 (0)631 205 5324\n"
-                               ))
-    ;; set up maildir folders
-    (mu4e-sent-folder . "/RPTU/Sent")
-    (mu4e-drafts-folder . "/RPTU/Drafts")
-    (mu4e-trash-folder . "/RPTU/Trash")
-    (mu4e-refile-folder . "/RPTU/Archive")
-    ;; sending mail preferences
-    (mu4e-sent-messages-behavior . sent)
-    (smtpmail-queue-dir . "~/.mail/RPTU/queue/cur")
-    (message-send-mail-function . smtpmail-send-it)
-    (smtpmail-smtp-user . "a.bochkarev@rptu.de")
-    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
-    (smtpmail-default-smtp-server . "smtp.uni-kl.de")
-    (smtpmail-smtp-server . "smtp.uni-kl.de")
-    (smtpmail-smtp-service . 587)
-    (smtpmail-debug-info . t)
-    (smtpmail-debug-verbose . t)
-    ))
+	(set-email-account!
+	 "RPTU"
+	 '( ( user-mail-address	     . "a.bochkarev@rptu.de" )
+	    ( user-full-name	     . "Alexey Bochkarev" )
+	    ( mu4e-compose-signature  .
+				      (concat
+				       "Alexey Bochkarev\n"
+				       "RPTU Kaiserslautern-Landau :: AG Opt,\n"
+				       "https://www.bochkarev.io\n"
+				       "tel: +49 (0)631 205 5324\n"
+				       ))
+	    ;; set up maildir folders
+	    (mu4e-sent-folder . "/RPTU/Sent")
+	    (mu4e-drafts-folder . "/RPTU/Drafts")
+	    (mu4e-trash-folder . "/RPTU/Trash")
+	    (mu4e-refile-folder . "/RPTU/Archive")
+	    ;; sending mail preferences
+	    (mu4e-sent-messages-behavior . sent)
+	    (smtpmail-queue-dir . "~/.mail/RPTU/queue/cur")
+	    (message-send-mail-function . smtpmail-send-it)
+	    (smtpmail-smtp-user . "a.bochkarev@rptu.de")
+	    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
+	    (smtpmail-default-smtp-server . "smtp.uni-kl.de")
+	    (smtpmail-smtp-server . "smtp.uni-kl.de")
+	    (smtpmail-smtp-service . 587)
+	    (smtpmail-debug-info . t)
+	    (smtpmail-debug-verbose . t)
+	    ))
 
-(set-email-account!
- "legacy"
- '( ( user-mail-address	     . "aabochkaryov@gmail.com" )
-    ( user-full-name	     . "Alexey Bochkarev" )
-    ( mu4e-compose-signature  .
-                              (concat
-                               "Alexey Bochkarev\n"
-                               "https://www.bochkarev.io\n"
-                               "telegram: t.me/abochka\n"))
-    ;; set up maildir folders
-    (mu4e-sent-folder . "/legacy/Sent")
-    (mu4e-drafts-folder . "/legacy/Drafts")
-    (mu4e-trash-folder . "/legacy/Trash")
-    (mu4e-refile-folder . "/legacy/Archive")
-    ;; sending mail preferences
-    (mu4e-sent-messages-behavior . delete)
-    (smtpmail-queue-dir . "~/.mail/legacy/queue/cur")
-    (message-send-mail-function . smtpmail-send-it)
-    (smtpmail-smtp-user . "aabochkaryov@gmail.com")
-    (smtpmail-starttls-credentials . (("smtp.gmail.com" 587 nil nil)))
-    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
-    (smtpmail-default-smtp-server . "smtp.gmail.com")
-    (smtpmail-smtp-server . "smtp.gmail.com")
-    (smtpmail-smtp-service . 587)
-    (smtpmail-debug-info . t)
-    (smtpmail-debug-verbose . t)
-    ))
+	(set-email-account!
+	 "legacy"
+	 '( ( user-mail-address	     . "aabochkaryov@gmail.com" )
+	    ( user-full-name	     . "Alexey Bochkarev" )
+	    ( mu4e-compose-signature  .
+				      (concat
+				       "Alexey Bochkarev\n"
+				       "https://www.bochkarev.io\n"
+				       "telegram: t.me/abochka\n"))
+	    ;; set up maildir folders
+	    (mu4e-sent-folder . "/legacy/Sent")
+	    (mu4e-drafts-folder . "/legacy/Drafts")
+	    (mu4e-trash-folder . "/legacy/Trash")
+	    (mu4e-refile-folder . "/legacy/Archive")
+	    ;; sending mail preferences
+	    (mu4e-sent-messages-behavior . delete)
+	    (smtpmail-queue-dir . "~/.mail/legacy/queue/cur")
+	    (message-send-mail-function . smtpmail-send-it)
+	    (smtpmail-smtp-user . "aabochkaryov@gmail.com")
+	    (smtpmail-starttls-credentials . (("smtp.gmail.com" 587 nil nil)))
+	    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
+	    (smtpmail-default-smtp-server . "smtp.gmail.com")
+	    (smtpmail-smtp-server . "smtp.gmail.com")
+	    (smtpmail-smtp-service . 587)
+	    (smtpmail-debug-info . t)
+	    (smtpmail-debug-verbose . t)
+	    )))
 
 ;; config based on the Spacemacs docs
 ;; Set up some common mu4e variables
