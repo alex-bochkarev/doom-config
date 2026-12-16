@@ -177,3 +177,18 @@
 
 (map! :map message-mode-map
       :desc "Insert current signature here." "C-c C-w" #'insert-mu4e-sig-here)
+
+(defun my/mu4e-save-all-attachments (dir)
+  "Save all attachments of the message at point to DIR."
+  (interactive
+   (list (read-directory-name "Save attachments to: " mu4e-attachment-dir)))
+  (let ((path (mu4e-message-field (mu4e-message-at-point) :path)))
+    (make-directory dir t)
+    (call-process "mu" nil nil nil "extract" "--save-attachments"
+                  (concat "--target-dir=" (expand-file-name dir))
+                  path)
+    (message "Saved attachments to %s" dir)))
+
+(with-eval-after-load 'mu4e
+  (define-key mu4e-view-mode-map (kbd "C-c a") #'my/mu4e-save-all-attachments)
+  (define-key mu4e-headers-mode-map (kbd "C-c a") #'my/mu4e-save-all-attachments))
