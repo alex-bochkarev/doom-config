@@ -27,6 +27,15 @@ Can be an integer to determine the exact padding."
   :group 'desk-theme
   :type '(choice integer boolean))
 
+;; Shared heading styles: org-level-N and the matching LaTeX sectioning faces
+;; both inherit these, so each level is styled in one place (see the face list).
+(defface desk-heading-1 '((t)) "Level-1 headings: org level 1, LaTeX \\section."
+  :group 'desk-theme)
+(defface desk-heading-2 '((t)) "Level-2 headings: org level 2, LaTeX \\subsection."
+  :group 'desk-theme)
+(defface desk-heading-3 '((t)) "Level-3 headings: org level 3, LaTeX \\subsubsection."
+  :group 'desk-theme)
+
 
 ;;
 ;;; Theme definition
@@ -144,6 +153,14 @@ Can be an integer to determine the exact padding."
    (ediff-current-diff-B        :foreground green :background (doom-lighten green 0.8))
    (ediff-current-diff-C        :foreground blue  :background (doom-lighten blue 0.8))
    (ediff-current-diff-Ancestor :foreground teal  :background (doom-lighten teal 0.8))
+   ;;;; desk headings: shared by org-level-N and font-latex sectioning faces
+   (desk-heading-1 :foreground fg :background light-blue :weight 'bold :extend t :inherit 'underline)
+   (desk-heading-2 :foreground dark-cyan :weight 'bold :extend t)
+   (desk-heading-3 :foreground magenta   :weight 'bold :extend t :slant 'italic)
+   ;;;; font-latex (AUCTeX)
+   (font-latex-sectioning-2-face :inherit 'desk-heading-1) ; \section
+   (font-latex-sectioning-3-face :inherit 'desk-heading-2) ; \subsection
+   (font-latex-sectioning-4-face :inherit 'desk-heading-3) ; \subsubsection
    ;;;; gnus / mu4e
    (gnus-cite-2         :foreground orange)
    (gnus-header-content :foreground green)
@@ -186,8 +203,9 @@ Can be an integer to determine the exact padding."
    (org-document-info-keyword :background yellow-alt :weight 'bold
                               :box `(:line-width -1 :color ,blue :style released-button))
    (org-document-title :foreground blue :weight 'bold)
-   ((org-level-1 &override) :background light-blue :inherit 'underline)
-   ((org-level-3 &override) :slant 'italic)
+   (org-level-1 :inherit 'desk-heading-1)
+   (org-level-2 :inherit 'desk-heading-2)
+   (org-level-3 :inherit 'desk-heading-3)
    (org-list-dt :foreground blue)
    ((org-meta-line &override) :foreground blue)
    (org-ref-cite-face :foreground warning)
