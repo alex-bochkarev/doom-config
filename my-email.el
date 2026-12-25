@@ -72,34 +72,34 @@
 	    (smtpmail-debug-verbose . t)
 	    ))
 
-	(set-email-account!
-	 "RPTU"
-	 '( ( user-mail-address	     . "a.bochkarev@rptu.de" )
-	    ( user-full-name	     . "Alexey Bochkarev" )
-	    ( mu4e-compose-signature  .
-				      (concat
-				       "Alexey Bochkarev\n"
-				       "RPTU Kaiserslautern-Landau :: AG Opt,\n"
-				       "https://www.bochkarev.io\n"
-				       "tel: +49 (0)631 205 5324\n"
-				       ))
-	    ;; set up maildir folders
-	    (mu4e-sent-folder . "/RPTU/Sent")
-	    (mu4e-drafts-folder . "/RPTU/Drafts")
-	    (mu4e-trash-folder . "/RPTU/Trash")
-	    (mu4e-refile-folder . "/RPTU/Archive")
-	    ;; sending mail preferences
-	    (mu4e-sent-messages-behavior . sent)
-	    (smtpmail-queue-dir . "~/.mail/RPTU/queue/cur")
-	    (message-send-mail-function . smtpmail-send-it)
-	    (smtpmail-smtp-user . "a.bochkarev@rptu.de")
-	    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
-	    (smtpmail-default-smtp-server . "smtp.uni-kl.de")
-	    (smtpmail-smtp-server . "smtp.uni-kl.de")
-	    (smtpmail-smtp-service . 587)
-	    (smtpmail-debug-info . t)
-	    (smtpmail-debug-verbose . t)
-	    ))
+(set-email-account!
+ "RPTU"
+ '( ( user-mail-address	     . "a.bochkarev@rptu.de" )
+    ( user-full-name	     . "Alexey Bochkarev" )
+    ( mu4e-compose-signature  .
+                              (concat
+                               "Alexey Bochkarev\n"
+                               "RPTU Kaiserslautern-Landau :: AG Opt,\n"
+                               "https://www.bochkarev.io\n"
+                               "tel: +49 (0)631 205 5324\n"
+                               ))
+    ;; set up maildir folders
+    (mu4e-sent-folder . "/RPTU/Sent")
+    (mu4e-drafts-folder . "/RPTU/Drafts")
+    (mu4e-trash-folder . "/RPTU/Trash")
+    (mu4e-refile-folder . "/RPTU/Archive")
+    ;; sending mail preferences
+    (mu4e-sent-messages-behavior . sent)
+    (smtpmail-queue-dir . "~/.mail/RPTU/queue/cur")
+    (message-send-mail-function . smtpmail-send-it)
+    (smtpmail-smtp-user . "a.bochkarev@rptu.de")
+    (smtpmail-auth-credentials . (expand-file-name "~/.authinfo.gpg"))
+    (smtpmail-default-smtp-server . "smtp.rptu.de")
+    (smtpmail-smtp-server . "smtp.rptu.de")
+    (smtpmail-smtp-service . 587)
+    (smtpmail-debug-info . t)
+    (smtpmail-debug-verbose . t)
+    ))
 
 	(set-email-account!
 	 "legacy"
@@ -181,3 +181,18 @@
 
 (map! :map message-mode-map
       :desc "Insert current signature here." "C-c C-w" #'insert-mu4e-sig-here)
+
+(defun my/mu4e-save-all-attachments (dir)
+  "Save all attachments of the message at point to DIR."
+  (interactive
+   (list (read-directory-name "Save attachments to: " mu4e-attachment-dir)))
+  (let ((path (mu4e-message-field (mu4e-message-at-point) :path)))
+    (make-directory dir t)
+    (call-process "mu" nil nil nil "extract" "--save-attachments"
+                  (concat "--target-dir=" (expand-file-name dir))
+                  path)
+    (message "Saved attachments to %s" dir)))
+
+(with-eval-after-load 'mu4e
+  (define-key mu4e-view-mode-map (kbd "C-c a") #'my/mu4e-save-all-attachments)
+  (define-key mu4e-headers-mode-map (kbd "C-c a") #'my/mu4e-save-all-attachments))
